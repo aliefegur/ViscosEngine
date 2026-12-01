@@ -26,9 +26,11 @@ namespace Viscos {
 	protected:
 		VISCOS_API ViscosException(std::string_view type, std::string message, std::source_location location);
 
+	protected:
+		std::string m_Type;
+
 	private:
 		std::string m_Message;
-		std::string m_Type;
 		std::string m_WhatBuffer;
 		std::source_location m_Location;
 	};

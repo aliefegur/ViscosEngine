@@ -122,7 +122,16 @@ target_sources(ViscosEngine
     target_sources(ViscosEngine PRIVATE
         Viscos/Platform/Windows/Win32MessageDialog.cpp
         Viscos/Platform/Windows/Win32Window.cpp
-    )
+
+        Viscos/Platform/Direct3D/D3D11Graphics.h
+        Viscos/Platform/Direct3D/D3D11Graphics.cpp
+        Viscos/Platform/Direct3D/D3D11Exception.h 
+        Viscos/Platform/Direct3D/D3D11Exception.cpp
+        Viscos/Platform/Direct3D/D3D11Diagnostics.h
+        Viscos/Platform/Direct3D/D3D11Diagnostics.cpp
+        Viscos/Platform/Direct3D/D3D11Check.h)
+
+    target_link_libraries(ViscosEngine PRIVATE d3d11 dxgi)
  endif()
 
 # Incude directories

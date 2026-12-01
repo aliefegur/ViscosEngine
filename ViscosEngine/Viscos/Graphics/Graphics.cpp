@@ -3,6 +3,7 @@
 #include "Viscos/Core/Log.h"
 
 #include "Viscos/Platform/OpenGL/OpenGLGraphics.h"
+#include "Viscos/Platform/Direct3D/D3D11Graphics.h"
 
 namespace Viscos {
 
@@ -28,8 +29,7 @@ namespace Viscos {
 		case GraphicsAPI::OpenGL:
 			return std::make_unique<OpenGLGraphics>(nativeWindow);
 		case GraphicsAPI::D3D11:
-			VSCS_CORE_ERROR("Viscos Engine currently does not support D3D11!");
-			break;
+			return std::make_unique<D3D11Graphics>(nativeWindow);
 		case GraphicsAPI::D3D12:
 			VSCS_CORE_ERROR("Viscos Engine currently does not support D3D12!");
 			break;

@@ -25,7 +25,7 @@ public:
 	{
 		VSCS_INFO("{} attached", GetName());
 
-		m_ShaderProgram = ShaderProgram::Create();
+		/*m_ShaderProgram = ShaderProgram::Create();
 		m_ShaderProgram->Attach(Shader::CreateFromFile(Shader::Stage::Vertex, "res/GLShaders/Triangle.vert"));
 		m_ShaderProgram->Attach(Shader::CreateFromFile(Shader::Stage::Pixel, "res/GLShaders/Triangle.frag"));
 		m_ShaderProgram->Link();
@@ -42,7 +42,7 @@ public:
 
 		m_VertexInput = VertexInput::Create();
 		m_VertexInput->AddVertexBuffer(*m_VertexBuffer, vertexLayout);
-		m_VertexInput->SetIndexBuffer(*m_IndexBuffer);
+		m_VertexInput->SetIndexBuffer(*m_IndexBuffer);*/
 	}
 
 	void OnDetach() override
@@ -56,12 +56,12 @@ public:
 
 	void OnRender() override
 	{
-		Renderer::Clear(0.20241023f);
+		/*Renderer::Clear(0.20241023f);
 
 		m_ShaderProgram->Bind();
 		m_VertexInput->Bind();
 
-		Renderer::DrawIndexed(*m_VertexInput);
+		Renderer::DrawIndexed(*m_VertexInput);*/
 	}
 
 private:
@@ -86,6 +86,7 @@ Application* Viscos::CreateApplication()
 {
 	ApplicationSpecification as{};
 	as.Name = "Viscos Engine Sandbox";
+	as.GraphicsBackend = GraphicsAPI::D3D11;
 
 	return new Sandbox(as);
 }

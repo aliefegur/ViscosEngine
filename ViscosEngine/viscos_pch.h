@@ -2,6 +2,14 @@
 
 #ifdef VISCOS_PLATFORM_WINDOWS
 #include <Windows.h>
+
+#include <d3d11.h>
+#include <dxgi.h>
+#include <wrl/client.h>
+
+#ifndef NDEBUG
+#include <d3d11sdklayers.h>
+#endif
 #endif
 
 #include <bitset>
