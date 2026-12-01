@@ -27,10 +27,10 @@ namespace Viscos {
 		void CreateRenderTargetView();
 
 	private:
-		Microsoft::WRL::ComPtr<ID3D11Device> m_Device;
-		Microsoft::WRL::ComPtr<ID3D11DeviceContext> m_Context;
+		Microsoft::WRL::ComPtr<ID3D11Device1> m_Device;
+		Microsoft::WRL::ComPtr<ID3D11DeviceContext1> m_Context;
 
-		Microsoft::WRL::ComPtr<IDXGISwapChain> m_SwapChain;
+		Microsoft::WRL::ComPtr<IDXGISwapChain1> m_SwapChain;
 		Microsoft::WRL::ComPtr<ID3D11RenderTargetView> m_RTV;
 
 		D3D11Diagnostics m_Diagnostics;

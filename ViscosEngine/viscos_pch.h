@@ -3,8 +3,8 @@
 #ifdef VISCOS_PLATFORM_WINDOWS
 #include <Windows.h>
 
-#include <d3d11.h>
-#include <dxgi.h>
+#include <d3d11_1.h>
+#include <dxgi1_2.h>
 #include <wrl/client.h>
 
 #ifndef NDEBUG
