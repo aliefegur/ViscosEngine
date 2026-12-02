@@ -6,9 +6,9 @@ namespace Viscos {
 
 	static RendererAPI* s_RendererAPI = nullptr;
 
-	void Renderer::Initialize()
+	void Renderer::Initialize(Graphics& graphics)
 	{
-		s_RendererAPI = RendererAPI::Create();
+		s_RendererAPI = RendererAPI::Create(graphics);
 	}
 
 	void Renderer::Shutdown()

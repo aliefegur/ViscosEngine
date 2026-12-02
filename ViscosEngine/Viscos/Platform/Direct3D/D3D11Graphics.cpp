@@ -14,6 +14,8 @@ namespace Viscos {
 		CreateDevice();
 		CreateSwapChain(hWnd);
 		CreateRenderTargetView();
+
+		s_TargetAPI = GraphicsAPI::D3D11;
 	}
 
 	void D3D11Graphics::Present()

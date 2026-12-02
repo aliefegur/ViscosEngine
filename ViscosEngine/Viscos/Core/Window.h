@@ -43,6 +43,8 @@ namespace Viscos {
 
 		VISCOS_API void InitializeGraphics(GraphicsAPI api);
 
+		VISCOS_API Graphics& GetGraphics() { return *m_Graphics.get(); }
+
 		static VISCOS_API std::unique_ptr<Window> Create(const WindowProperties& props = WindowProperties{});
 
 	protected:

@@ -129,7 +129,9 @@ target_sources(ViscosEngine
         Viscos/Platform/Direct3D/D3D11Exception.cpp
         Viscos/Platform/Direct3D/D3D11Diagnostics.h
         Viscos/Platform/Direct3D/D3D11Diagnostics.cpp
-        Viscos/Platform/Direct3D/D3D11Check.h)
+        Viscos/Platform/Direct3D/D3D11Check.h
+        Viscos/Platform/Direct3D/D3D11RendererAPI.h
+        Viscos/Platform/Direct3D/D3D11RendererAPI.cpp)
 
     target_link_libraries(ViscosEngine PRIVATE d3d11 dxgi)
  endif()

@@ -27,7 +27,7 @@ namespace Viscos {
 				OnEvent(e);
 			});
 
-		Renderer::Initialize();
+		Renderer::Initialize(m_Window->GetGraphics());
 	}
 
 	Application::~Application()

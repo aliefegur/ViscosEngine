@@ -20,6 +20,7 @@ namespace Viscos {
 
 		ID3D11Device* GetDevice() const noexcept { return m_Device.Get(); }
 		ID3D11DeviceContext* GetContext() const noexcept { return m_Context.Get(); }
+		ID3D11RenderTargetView* GetRTV() const noexcept { return m_RTV.Get(); }
 
 	private:
 		void CreateDevice();

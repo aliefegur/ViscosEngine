@@ -3,10 +3,11 @@
 #include "Graphics.h"
 #include "Viscos/Core/Log.h"
 #include "Viscos/Platform/OpenGL/OpenGLRendererAPI.h"
+#include "Viscos/Platform/Direct3D/D3D11RendererAPI.h"
 
 namespace Viscos {
 
-	RendererAPI* RendererAPI::Create()
+	RendererAPI* RendererAPI::Create(Graphics& graphics)
 	{
 		switch (Graphics::GetAPI())
 		{
@@ -16,8 +17,7 @@ namespace Viscos {
 		case GraphicsAPI::OpenGL:
 			return new OpenGLRendererAPI();
 		case GraphicsAPI::D3D11:
-			VSCS_CORE_ERROR("Failed to create RendererAPI: currently Viscos Engine does not support Direct3D 11!");
-			break;
+			return new D3D11RendererAPI(graphics);
 		case GraphicsAPI::D3D12:
 			VSCS_CORE_ERROR("Failed to create RendererAPI: currently Viscos Engine does not support Direct3D 12!");
 			break;
