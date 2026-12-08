@@ -1,13 +1,17 @@
 #include "Renderer.h"
-
 #include "RendererAPI.h"
+#include "Viscos/Core/Assert.h"
+
+#define ASSERT_GFX() VISCOS_ASSERT(s_Graphics != nullptr, "Renderer is not initialized")
 
 namespace Viscos {
 
 	static RendererAPI* s_RendererAPI = nullptr;
+	static Graphics* s_Graphics = nullptr;
 
 	void Renderer::Initialize(Graphics& graphics)
 	{
+		s_Graphics = &graphics;
 		s_RendererAPI = RendererAPI::Create(graphics);
 	}
 
@@ -30,6 +34,18 @@ namespace Viscos {
 	void Renderer::SetViewport(uint32_t x, uint32_t y, uint32_t width, uint32_t height)
 	{
 		s_RendererAPI->SetViewport(x, y, width, height);
+	}
+
+	std::unique_ptr<VertexBuffer> Renderer::CreateVertexBuffer(const void* data, size_t size, Buffer::Usage usage)
+	{
+		ASSERT_GFX();
+		return VertexBuffer::Create(*s_Graphics, data, size, usage);
+	}
+
+	std::unique_ptr<IndexBuffer> Renderer::CreateIndexBuffer(const void* data, size_t size, Buffer::Usage usage, IndexBuffer::Type type)
+	{
+		ASSERT_GFX();
+		return IndexBuffer::Create(*s_Graphics, data, size, usage, type);
 	}
 
 }

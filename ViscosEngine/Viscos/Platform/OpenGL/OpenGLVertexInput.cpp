@@ -16,7 +16,8 @@ namespace Viscos {
 	void OpenGLVertexInput::AddVertexBuffer(VertexBuffer& buffer, VertexBufferLayout& layout)
 	{
 		Bind();
-		buffer.Bind();
+
+		buffer.Bind(static_cast<uint32_t>(layout.GetStride()), m_NextBindingIndex, 0);
 		
 		// Vertex attributes
 		for (const auto& attrib : layout.GetAttributes())
@@ -55,8 +56,13 @@ namespace Viscos {
 				);
 			}
 
-			glEnableVertexAttribArray(m_NextAttributeIndex++);
+			glVertexAttribBinding(m_NextAttributeIndex, m_NextBindingIndex);
+			glEnableVertexAttribArray(m_NextAttributeIndex);
+
+			++m_NextAttributeIndex;
 		}
+
+		++m_NextBindingIndex;
 	}
 
 	void OpenGLVertexInput::SetIndexBuffer(IndexBuffer& buffer)

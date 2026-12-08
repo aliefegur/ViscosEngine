@@ -20,6 +20,7 @@ namespace Viscos {
 	private:
 		GLuint m_VAO;
 		GLuint m_NextAttributeIndex = 0;
+		GLuint m_NextBindingIndex = 0;
 	};
 
 }

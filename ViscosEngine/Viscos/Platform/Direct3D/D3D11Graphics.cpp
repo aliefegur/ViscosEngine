@@ -20,10 +20,6 @@ namespace Viscos {
 
 	void D3D11Graphics::Present()
 	{
-		// TODO: Remove this clear section
-		const float color[] = { 1.0f, 1.0f, 0.0f, 1.0f };
-		m_Context->ClearRenderTargetView(m_RTV.Get(), color);
-
 		// TODO: VSync check m_SwapChain->Present(vsync ? 1u : 0u, 0u);
 		// Currently VSync locked ON
 		VISCOS_D3D11_CHECK(m_SwapChain->Present(1u, 0u));

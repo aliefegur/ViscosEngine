@@ -6,9 +6,9 @@ namespace Viscos {
 	OpenGLVertexBuffer::OpenGLVertexBuffer(const void* data, size_t size, Usage u) : VertexBuffer(u)
 	{
 		glCreateBuffers(1, &m_VBO);
-		Bind();
-		glBufferData(
-			GL_ARRAY_BUFFER, 
+
+		glNamedBufferData(
+			m_VBO,
 			static_cast<GLsizeiptr>(size), 
 			data, 
 			u == Usage::Static ? GL_STATIC_DRAW 
@@ -24,9 +24,9 @@ namespace Viscos {
 			glDeleteBuffers(1, &m_VBO);
 	}
 
-	void OpenGLVertexBuffer::Bind()
+	void OpenGLVertexBuffer::Bind(uint32_t stride, uint32_t slot, uint32_t offset)
 	{
-		glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
+		glBindVertexBuffer(slot, m_VBO, static_cast<GLintptr>(offset), static_cast<GLsizei>(stride));
 	}
 
 	void OpenGLVertexBuffer::SetData(const void* data, size_t size, size_t offset)
@@ -43,10 +43,8 @@ namespace Viscos {
 			VSCS_CORE_WARN("OpenGLVertexBuffer::SetData: Data cannot be nullptr!");
 		}
 
-		Bind();
-
-		glBufferSubData(
-			GL_ARRAY_BUFFER,
+		glNamedBufferSubData(
+			m_VBO,
 			static_cast<GLintptr>(offset),
 			static_cast<GLsizeiptr>(size),
 			data

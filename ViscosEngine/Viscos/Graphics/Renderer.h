@@ -4,6 +4,8 @@
 #include "VertexInput.h"
 #include "Graphics.h"
 
+#include <memory>
+
 namespace Viscos {
 
 	class VISCOS_API Renderer
@@ -17,6 +19,9 @@ namespace Viscos {
 		static void DrawIndexed(const VertexInput& input);
 
 		static void SetViewport(uint32_t x, uint32_t y, uint32_t width, uint32_t height);
+
+		static std::unique_ptr<VertexBuffer> CreateVertexBuffer(const void* data, size_t size, Buffer::Usage usage);
+		static std::unique_ptr<IndexBuffer> CreateIndexBuffer(const void* data, size_t size, Buffer::Usage usage, IndexBuffer::Type type);
 	};
 
 }

@@ -62,3 +62,6 @@ namespace Viscos::D3D11 {
     VISCOS_D3D11_CHECK_IMPL( \
         call, #call, &m_Diagnostics, m_Device.Get() \
     )
+
+#define VISCOS_D3D11_CHECK_GFX(call, gfx) \
+	VISCOS_D3D11_CHECK_EX(call, &(gfx).GetDiagnostics(), (gfx).GetDevice())

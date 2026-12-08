@@ -22,7 +22,9 @@ namespace Viscos {
 		size_t GetIndexSize() const;
 		size_t GetCount() const;
 
-		static std::unique_ptr<IndexBuffer> Create(const void* data, size_t size, Usage u, Type t);
+		virtual void Bind() = 0;
+
+		static std::unique_ptr<IndexBuffer> Create(Graphics& graphics, const void* data, size_t size, Usage u, Type t);
 	
 	protected:
 		Type m_Type;

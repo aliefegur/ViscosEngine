@@ -14,7 +14,9 @@ namespace Viscos {
 
 		virtual ~VertexBuffer() = default;
 
-		static std::unique_ptr<VertexBuffer> Create(const void* data, size_t size, Usage u);
+		virtual void Bind(uint32_t stride, uint32_t slot, uint32_t offset) = 0;
+
+		static std::unique_ptr<VertexBuffer> Create(Graphics& graphics, const void* data, size_t size, Usage u);
 	};
 
 }

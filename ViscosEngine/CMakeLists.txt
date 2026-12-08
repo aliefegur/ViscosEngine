@@ -131,7 +131,14 @@ target_sources(ViscosEngine
         Viscos/Platform/Direct3D/D3D11Diagnostics.cpp
         Viscos/Platform/Direct3D/D3D11Check.h
         Viscos/Platform/Direct3D/D3D11RendererAPI.h
-        Viscos/Platform/Direct3D/D3D11RendererAPI.cpp)
+        Viscos/Platform/Direct3D/D3D11RendererAPI.cpp 
+        Viscos/Platform/Direct3D/D3D11Buffer.h 
+        Viscos/Platform/Direct3D/D3D11Buffer.cpp
+        Viscos/Platform/Direct3D/D3D11VertexBuffer.h 
+        Viscos/Platform/Direct3D/D3D11VertexBuffer.cpp
+        Viscos/Platform/Direct3D/D3D11IndexBuffer.h 
+        Viscos/Platform/Direct3D/D3D11IndexBuffer.cpp
+        )
 
     target_link_libraries(ViscosEngine PRIVATE d3d11 dxgi)
  endif()

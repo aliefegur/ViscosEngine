@@ -28,12 +28,12 @@ public:
 		/*m_ShaderProgram = ShaderProgram::Create();
 		m_ShaderProgram->Attach(Shader::CreateFromFile(Shader::Stage::Vertex, "res/GLShaders/Triangle.vert"));
 		m_ShaderProgram->Attach(Shader::CreateFromFile(Shader::Stage::Pixel, "res/GLShaders/Triangle.frag"));
-		m_ShaderProgram->Link();
+		m_ShaderProgram->Link();*/
 
-		m_IndexBuffer = IndexBuffer::Create(indices, sizeof(indices), Buffer::Usage::Static, IndexBuffer::Type::Uint16);
-		m_VertexBuffer = VertexBuffer::Create(vertices, sizeof(vertices), Buffer::Usage::Static);
+		m_IndexBuffer = Renderer::CreateIndexBuffer(indices, sizeof(indices), Buffer::Usage::Static, IndexBuffer::Type::Uint16);
+		m_VertexBuffer = Renderer::CreateVertexBuffer(vertices, sizeof(vertices), Buffer::Usage::Static);
 		
-		VertexBufferLayout vertexLayout(
+		/*VertexBufferLayout vertexLayout(
 			3 * sizeof(float), 
 			std::initializer_list<VertexAttribute>{
 				{ VertexAttribute::Type::Float32, 3, 0, false }
@@ -56,9 +56,9 @@ public:
 
 	void OnRender() override
 	{
-		/*Renderer::Clear(0.20241023f);
+		Renderer::Clear(0.20241023f);
 
-		m_ShaderProgram->Bind();
+		/*m_ShaderProgram->Bind();
 		m_VertexInput->Bind();
 
 		Renderer::DrawIndexed(*m_VertexInput);*/

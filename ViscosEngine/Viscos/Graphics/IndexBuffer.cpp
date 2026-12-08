@@ -2,6 +2,8 @@
 #include "Graphics.h"
 #include "Viscos/Core/Log.h"
 #include "Viscos/Platform/OpenGL/OpenGLIndexBuffer.h"
+#include "Viscos/Platform/Direct3D/D3D11IndexBuffer.h"
+#include "Viscos/Platform/Direct3D/D3D11Graphics.h"
 
 namespace Viscos {
 
@@ -33,7 +35,7 @@ namespace Viscos {
 		return m_Count;
 	}
 
-	std::unique_ptr<IndexBuffer> IndexBuffer::Create(const void* data, size_t size, Usage u, Type t)
+	std::unique_ptr<IndexBuffer> IndexBuffer::Create(Graphics& graphics, const void* data, size_t size, Usage u, Type t)
 	{
 		switch (Graphics::GetAPI())
 		{
@@ -43,8 +45,7 @@ namespace Viscos {
 		case GraphicsAPI::OpenGL:
 			return std::make_unique<OpenGLIndexBuffer>(data, size, u, t);
 		case GraphicsAPI::D3D11:
-			VSCS_CORE_ERROR("Failed to create index buffer: currently Viscos Engine does not support Direct3D 11!");
-			break;
+			return std::make_unique<D3D11IndexBuffer>(static_cast<D3D11Graphics&>(graphics), data, size, u, t);
 		case GraphicsAPI::D3D12:
 			VSCS_CORE_ERROR("Failed to create index buffer: currently Viscos Engine does not support Direct3D 12!");
 			break;
