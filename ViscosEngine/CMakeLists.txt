@@ -119,6 +119,7 @@ target_sources(ViscosEngine
             )
 
  if (WIN32)
+    # Win32 Sources
     target_sources(ViscosEngine PRIVATE
         Viscos/Platform/Windows/Win32MessageDialog.cpp
         Viscos/Platform/Windows/Win32Window.cpp
@@ -139,6 +140,10 @@ target_sources(ViscosEngine
         Viscos/Platform/Direct3D/D3D11IndexBuffer.h 
         Viscos/Platform/Direct3D/D3D11IndexBuffer.cpp
         )
+
+    # D3D11 Shader sources
+    viscos_compile_hlsl(ViscosEngine "${CMAKE_CURRENT_SOURCE_DIR}/res/Solid2DPS.hlsl" ps_5_0)
+    viscos_compile_hlsl(ViscosEngine "${CMAKE_CURRENT_SOURCE_DIR}/res/Solid2DVS.hlsl" vs_5_0)
 
     target_link_libraries(ViscosEngine PRIVATE d3d11 dxgi)
  endif()

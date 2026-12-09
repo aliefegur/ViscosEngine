@@ -13,6 +13,10 @@ endif()
 
 project ("ViscosEngine")
 
+if(WIN32)
+    include(cmake/CompileHLSL.cmake)
+endif()
+
 # External libraries
 add_subdirectory("ThirdParty/glad")
 add_subdirectory("ThirdParty/spdlog")
