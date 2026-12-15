@@ -139,13 +139,17 @@ target_sources(ViscosEngine
         Viscos/Platform/Direct3D/D3D11VertexBuffer.cpp
         Viscos/Platform/Direct3D/D3D11IndexBuffer.h 
         Viscos/Platform/Direct3D/D3D11IndexBuffer.cpp
+        Viscos/Platform/Direct3D/D3D11Shader.h 
+        Viscos/Platform/Direct3D/D3D11Shader.cpp
+        Viscos/Platform/Direct3D/D3D11ShaderProgram.h 
+        Viscos/Platform/Direct3D/D3D11ShaderProgram.cpp
         )
 
     # D3D11 Shader sources
     viscos_compile_hlsl(ViscosEngine ${CMAKE_CURRENT_SOURCE_DIR}/Viscos/Platform/Direct3D/HLSL/Solid2DPS.hlsl ps_5_0)
     viscos_compile_hlsl(ViscosEngine ${CMAKE_CURRENT_SOURCE_DIR}/Viscos/Platform/Direct3D/HLSL/Solid2DVS.hlsl vs_5_0)
 
-    target_link_libraries(ViscosEngine PRIVATE d3d11 dxgi)
+    target_link_libraries(ViscosEngine PRIVATE d3d11 d3dcompiler dxgi)
  endif()
 
 # Incude directories
