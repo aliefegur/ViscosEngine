@@ -142,8 +142,8 @@ target_sources(ViscosEngine
         )
 
     # D3D11 Shader sources
-    viscos_compile_hlsl(ViscosEngine "${CMAKE_CURRENT_SOURCE_DIR}/res/Solid2DPS.hlsl" ps_5_0)
-    viscos_compile_hlsl(ViscosEngine "${CMAKE_CURRENT_SOURCE_DIR}/res/Solid2DVS.hlsl" vs_5_0)
+    viscos_compile_hlsl(ViscosEngine ${CMAKE_CURRENT_SOURCE_DIR}/Viscos/Platform/Direct3D/HLSL/Solid2DPS.hlsl ps_5_0)
+    viscos_compile_hlsl(ViscosEngine ${CMAKE_CURRENT_SOURCE_DIR}/Viscos/Platform/Direct3D/HLSL/Solid2DVS.hlsl vs_5_0)
 
     target_link_libraries(ViscosEngine PRIVATE d3d11 dxgi)
  endif()
