@@ -20,7 +20,6 @@ namespace Viscos {
 	protected:
 		D3D11Graphics& m_Graphics;
 		Microsoft::WRL::ComPtr<ID3DBlob> m_Bytecode;
-		Microsoft::WRL::ComPtr<ID3D11DeviceChild> m_Shader;
 	};
 
 	class D3D11VertexShader : public D3D11Shader
