@@ -25,6 +25,9 @@ public:
 	{
 		VSCS_INFO("{} attached", GetName());
 
+		Renderer::CreateShaderFromFile(Shader::Stage::Vertex, "res/Shaders/Solid2DVS.cso");
+		Renderer::CreateShaderFromFile(Shader::Stage::Pixel, "res/Shaders/Solid2DPS.cso");
+
 		/*m_ShaderProgram = ShaderProgram::Create();
 		m_ShaderProgram->Attach(Shader::CreateFromFile(Shader::Stage::Vertex, "res/GLShaders/Triangle.vert"));
 		m_ShaderProgram->Attach(Shader::CreateFromFile(Shader::Stage::Pixel, "res/GLShaders/Triangle.frag"));

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Viscos/Core/API.h"
+#include "Graphics.h"
 
 #include <memory>
 #include <filesystem>
@@ -24,7 +25,7 @@ namespace Viscos {
 			return m_Stage;
 		}
 
-		static std::shared_ptr<Shader> CreateFromFile(Stage stage, const std::filesystem::path& path);
+		static std::shared_ptr<Shader> CreateFromFile(Graphics& graphics, Stage stage, const std::filesystem::path& path);
 
 	protected:
 		explicit Shader(Stage stage) noexcept : m_Stage(stage) { }

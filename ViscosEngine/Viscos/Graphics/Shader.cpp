@@ -2,11 +2,20 @@
 #include "Graphics.h"
 #include "Viscos/Core/Log.h"
 #include "Viscos/Platform/OpenGL/OpenGLShader.h"
+#include "Viscos/Platform/Direct3D/D3D11Shader.h"
 
 namespace Viscos {
 
-	std::shared_ptr<Shader> Shader::CreateFromFile(Stage stage, const std::filesystem::path& path)
+	std::shared_ptr<Shader> Shader::CreateFromFile(Graphics& graphics, Stage stage, const std::filesystem::path& path)
 	{
+		// TODO: Think about this factory function!
+#ifdef VISCOS_PLATFORM_WINDOWS
+		if (Graphics::GetAPI() == GraphicsAPI::D3D11)
+		{
+			return D3D11Shader::CreateFromFile(static_cast<D3D11Graphics&>(graphics), stage, path);
+		}
+#endif
+
 		std::ifstream file(path, std::ios::binary);
 
 		if (!file.is_open())

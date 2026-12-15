@@ -48,4 +48,9 @@ namespace Viscos {
 		return IndexBuffer::Create(*s_Graphics, data, size, usage, type);
 	}
 
+	std::shared_ptr<Shader> Renderer::CreateShaderFromFile(Shader::Stage stage, const std::filesystem::path& path)
+	{
+		return Shader::CreateFromFile(*s_Graphics, stage, path);
+	}
+
 }
