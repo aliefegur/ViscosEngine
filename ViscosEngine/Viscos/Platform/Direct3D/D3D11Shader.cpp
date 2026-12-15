@@ -17,7 +17,7 @@ namespace Viscos {
 		VISCOS_ASSERT(m_Bytecode && m_Bytecode->GetBufferSize() > 0, "Invalid shader bytecode!");
 	}
 
-	ID3D10Blob* D3D11Shader::GetBytecode() const noexcept
+	ID3DBlob* D3D11Shader::GetBytecode() const noexcept
 	{
 		return m_Bytecode.Get();
 	}

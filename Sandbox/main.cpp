@@ -34,14 +34,14 @@ public:
 		m_IndexBuffer = Renderer::CreateIndexBuffer(indices, sizeof(indices), Buffer::Usage::Static, IndexBuffer::Type::Uint16);
 		m_VertexBuffer = Renderer::CreateVertexBuffer(vertices, sizeof(vertices), Buffer::Usage::Static);
 		
-		/*VertexBufferLayout vertexLayout(
+		VertexBufferLayout vertexLayout(
 			3 * sizeof(float), 
 			std::initializer_list<VertexAttribute>{
 				{ VertexAttribute::Type::Float32, 3, 0, false }
 			}
 		);
 
-		m_VertexInput = VertexInput::Create();
+		/*m_VertexInput = VertexInput::Create();
 		m_VertexInput->AddVertexBuffer(*m_VertexBuffer, vertexLayout);
 		m_VertexInput->SetIndexBuffer(*m_IndexBuffer);*/
 	}

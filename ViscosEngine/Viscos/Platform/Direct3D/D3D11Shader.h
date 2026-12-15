@@ -11,7 +11,7 @@ namespace Viscos {
 		D3D11Shader(D3D11Graphics& graphics, Stage stage, Microsoft::WRL::ComPtr<ID3DBlob> bytecode);
 		~D3D11Shader() override = default;
 
-		ID3D10Blob* GetBytecode() const noexcept;
+		ID3DBlob* GetBytecode() const noexcept;
 
 		const D3D11Graphics& GetGraphics() const noexcept;
 
