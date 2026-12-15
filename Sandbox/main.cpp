@@ -25,13 +25,11 @@ public:
 	{
 		VSCS_INFO("{} attached", GetName());
 
-		Renderer::CreateShaderFromFile(Shader::Stage::Vertex, "res/Shaders/Solid2DVS.cso");
-		Renderer::CreateShaderFromFile(Shader::Stage::Pixel, "res/Shaders/Solid2DPS.cso");
+		m_ShaderProgram = Renderer::CreateShaderProgram();
+		m_ShaderProgram->Attach(Renderer::CreateShaderFromFile(Shader::Stage::Vertex, "res/Shaders/Solid2DVS.cso"));
+		m_ShaderProgram->Attach(Renderer::CreateShaderFromFile(Shader::Stage::Pixel, "res/Shaders/Solid2DPS.cso"));
 
-		/*m_ShaderProgram = ShaderProgram::Create();
-		m_ShaderProgram->Attach(Shader::CreateFromFile(Shader::Stage::Vertex, "res/GLShaders/Triangle.vert"));
-		m_ShaderProgram->Attach(Shader::CreateFromFile(Shader::Stage::Pixel, "res/GLShaders/Triangle.frag"));
-		m_ShaderProgram->Link();*/
+		m_ShaderProgram->Link();
 
 		m_IndexBuffer = Renderer::CreateIndexBuffer(indices, sizeof(indices), Buffer::Usage::Static, IndexBuffer::Type::Uint16);
 		m_VertexBuffer = Renderer::CreateVertexBuffer(vertices, sizeof(vertices), Buffer::Usage::Static);
@@ -61,10 +59,10 @@ public:
 	{
 		Renderer::Clear(0.20241023f);
 
-		/*m_ShaderProgram->Bind();
-		m_VertexInput->Bind();
+		m_ShaderProgram->Bind();
+		//m_VertexInput->Bind();
 
-		Renderer::DrawIndexed(*m_VertexInput);*/
+		//Renderer::DrawIndexed(*m_VertexInput);
 	}
 
 private:

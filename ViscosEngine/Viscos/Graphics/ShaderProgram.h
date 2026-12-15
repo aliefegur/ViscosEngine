@@ -2,6 +2,7 @@
 
 #include "Viscos/Core/API.h"
 #include "Shader.h"
+#include "Graphics.h"
 
 namespace Viscos {
 
@@ -18,7 +19,7 @@ namespace Viscos {
 
 		virtual void Bind() const = 0;
 		
-		static std::unique_ptr<ShaderProgram> Create();
+		static std::unique_ptr<ShaderProgram> Create(Graphics& gfx);
 
 	protected:
 		ShaderProgram() = default;

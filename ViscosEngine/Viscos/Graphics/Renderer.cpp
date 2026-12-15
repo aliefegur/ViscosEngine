@@ -53,4 +53,9 @@ namespace Viscos {
 		return Shader::CreateFromFile(*s_Graphics, stage, path);
 	}
 
+	std::unique_ptr<ShaderProgram> Renderer::CreateShaderProgram()
+	{
+		return ShaderProgram::Create(*s_Graphics);
+	}
+	
 }
