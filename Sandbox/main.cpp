@@ -12,7 +12,7 @@ static float vertices[] = {
 	 0.5f, -0.5f, 0.0f,
 	 0.0f,  0.5f, 0.0f,
 };
-static uint16_t indices[] = { 0, 1, 2 };
+static uint16_t indices[] = { 0, 2, 1 };
 
 class TestLayer : public Viscos::Layer
 {
@@ -26,11 +26,11 @@ public:
 		VSCS_INFO("{} attached", GetName());
 
 		// Load shaders
-		//m_VertexShader = Renderer::CreateShaderFromFile(Shader::Stage::Vertex, "res/Shaders/Solid2DVS.cso");
-		//m_PixelShader = Renderer::CreateShaderFromFile(Shader::Stage::Pixel, "res/Shaders/Solid2DPS.cso");
+		m_VertexShader = Renderer::CreateShaderFromFile(Shader::Stage::Vertex, "res/Shaders/Solid2DVS.cso");
+		m_PixelShader = Renderer::CreateShaderFromFile(Shader::Stage::Pixel, "res/Shaders/Solid2DPS.cso");
 
-		m_VertexShader = Renderer::CreateShaderFromFile(Shader::Stage::Vertex, "res/GLShaders/Triangle.vert");
-		m_PixelShader = Renderer::CreateShaderFromFile(Shader::Stage::Pixel, "res/GLShaders/Triangle.frag");
+		/*m_VertexShader = Renderer::CreateShaderFromFile(Shader::Stage::Vertex, "res/GLShaders/Triangle.vert");
+		m_PixelShader = Renderer::CreateShaderFromFile(Shader::Stage::Pixel, "res/GLShaders/Triangle.frag");*/
 		
 		// Create shader program
 		m_ShaderProgram = Renderer::CreateShaderProgram();
@@ -101,7 +101,7 @@ Application* Viscos::CreateApplication()
 {
 	ApplicationSpecification as{};
 	as.Name = "Viscos Engine Sandbox";
-	as.GraphicsBackend = GraphicsAPI::OpenGL;
+	as.GraphicsBackend = GraphicsAPI::D3D11;
 
 	return new Sandbox(as);
 }

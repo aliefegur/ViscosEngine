@@ -28,6 +28,7 @@ namespace Viscos {
 			});
 
 		Renderer::Initialize(m_Window->GetGraphics());
+		Renderer::SetViewport(0u, 0u, m_Window->GetWidth(), m_Window->GetHeight());
 	}
 
 	Application::~Application()

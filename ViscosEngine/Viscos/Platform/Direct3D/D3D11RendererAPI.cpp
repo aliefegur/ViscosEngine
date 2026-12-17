@@ -1,5 +1,6 @@
 #include "D3D11RendererAPI.h"
 #include "Viscos/Core/Assert.h"
+#include "Viscos/Core/Exception.h"
 
 namespace Viscos {
 
@@ -32,10 +33,11 @@ namespace Viscos {
 		const auto count = indexBuffer.GetCount();
 
 		auto context = m_Graphics.GetContext();
-		auto* rtv = m_Graphics.GetRTV();
+		auto rtv = m_Graphics.GetRTV();
 		
 		context->OMSetRenderTargets(1, &rtv, nullptr); // TODO: Depth-stencil view
-		context->DrawIndexed(static_cast<size_t>(count), 0u, 0);
+		context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST); // TODO: Implement a primitive topology abstraction
+		context->DrawIndexed(static_cast<UINT>(count), 0u, 0);
 	}
 
 }
