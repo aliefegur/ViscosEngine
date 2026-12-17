@@ -92,23 +92,119 @@ namespace Viscos {
 		}
 	}
 
-	DXGI_FORMAT D3D11VertexInput::TranslateFormat(const VertexAttribute& attribute)
-	{
-		switch (attribute.Type)
-		{
-		case VertexAttribute::Type::Float32:
-			switch (attribute.ComponentCount)
-			{
-			case 1: return DXGI_FORMAT_R32_FLOAT;
-			case 2: return DXGI_FORMAT_R32G32_FLOAT;
-			case 3: return DXGI_FORMAT_R32G32B32_FLOAT;
-			case 4: return DXGI_FORMAT_R32G32B32A32_FLOAT;
-			}
-			break;
-		}
+    DXGI_FORMAT D3D11VertexInput::TranslateFormat(const VertexAttribute& attribute)
+    {
+        const bool normalized = attribute.Normalized;
 
-		// TODO: We can create graphics exception.
-		throw ViscosException("Unsupported vertex attribute format");
-	}
+        switch (attribute.Type)
+        {
+        case VertexAttribute::Type::Float32:
+            switch (attribute.ComponentCount)
+            {
+            case 1: return DXGI_FORMAT_R32_FLOAT;
+            case 2: return DXGI_FORMAT_R32G32_FLOAT;
+            case 3: return DXGI_FORMAT_R32G32B32_FLOAT;
+            case 4: return DXGI_FORMAT_R32G32B32A32_FLOAT;
+            }
+            break;
+
+        case VertexAttribute::Type::UInt32:
+            if (normalized)
+                break;
+
+            switch (attribute.ComponentCount)
+            {
+            case 1: return DXGI_FORMAT_R32_UINT;
+            case 2: return DXGI_FORMAT_R32G32_UINT;
+            case 3: return DXGI_FORMAT_R32G32B32_UINT;
+            case 4: return DXGI_FORMAT_R32G32B32A32_UINT;
+            }
+            break;
+
+        case VertexAttribute::Type::UInt16:
+            switch (attribute.ComponentCount)
+            {
+            case 1: return normalized
+                ? DXGI_FORMAT_R16_UNORM
+                : DXGI_FORMAT_R16_UINT;
+
+            case 2: return normalized
+                ? DXGI_FORMAT_R16G16_UNORM
+                : DXGI_FORMAT_R16G16_UINT;
+
+            case 4: return normalized
+                ? DXGI_FORMAT_R16G16B16A16_UNORM
+                : DXGI_FORMAT_R16G16B16A16_UINT;
+            }
+            break;
+
+        case VertexAttribute::Type::UInt8:
+            switch (attribute.ComponentCount)
+            {
+            case 1: return normalized
+                ? DXGI_FORMAT_R8_UNORM
+                : DXGI_FORMAT_R8_UINT;
+
+            case 2: return normalized
+                ? DXGI_FORMAT_R8G8_UNORM
+                : DXGI_FORMAT_R8G8_UINT;
+
+            case 4: return normalized
+                ? DXGI_FORMAT_R8G8B8A8_UNORM
+                : DXGI_FORMAT_R8G8B8A8_UINT;
+            }
+            break;
+
+        case VertexAttribute::Type::Int32:
+            if (normalized)
+                break;
+
+            switch (attribute.ComponentCount)
+            {
+            case 1: return DXGI_FORMAT_R32_SINT;
+            case 2: return DXGI_FORMAT_R32G32_SINT;
+            case 3: return DXGI_FORMAT_R32G32B32_SINT;
+            case 4: return DXGI_FORMAT_R32G32B32A32_SINT;
+            }
+            break;
+
+        case VertexAttribute::Type::Int16:
+            switch (attribute.ComponentCount)
+            {
+            case 1: return normalized
+                ? DXGI_FORMAT_R16_SNORM
+                : DXGI_FORMAT_R16_SINT;
+
+            case 2: return normalized
+                ? DXGI_FORMAT_R16G16_SNORM
+                : DXGI_FORMAT_R16G16_SINT;
+
+            case 4: return normalized
+                ? DXGI_FORMAT_R16G16B16A16_SNORM
+                : DXGI_FORMAT_R16G16B16A16_SINT;
+            }
+            break;
+
+        case VertexAttribute::Type::Int8:
+            switch (attribute.ComponentCount)
+            {
+            case 1: return normalized
+                ? DXGI_FORMAT_R8_SNORM
+                : DXGI_FORMAT_R8_SINT;
+
+            case 2: return normalized
+                ? DXGI_FORMAT_R8G8_SNORM
+                : DXGI_FORMAT_R8G8_SINT;
+
+            case 4: return normalized
+                ? DXGI_FORMAT_R8G8B8A8_SNORM
+                : DXGI_FORMAT_R8G8B8A8_SINT;
+            }
+            break;
+        }
+
+        // TODO: We can create graphics exception.
+        throw ViscosException("Unsupported vertex attribute format");
+    }
 
 }
