@@ -36,33 +36,26 @@ namespace Viscos {
 
 			if (attrib.Type == VertexAttribute::Type::Float32 || attrib.Normalized)
 			{
-				glVertexAttribPointer(
-					m_NextAttributeIndex,
+				glVertexAttribFormat(
+					attrib.Location,
 					attrib.ComponentCount,
 					type,
 					attrib.Normalized ? GL_TRUE : GL_FALSE,
-					static_cast<GLsizei>(layout.GetStride()),
-					reinterpret_cast<const void*>(attrib.Offset)
+					static_cast<GLuint>(attrib.Offset)
 				);
 			}
 			else
 			{
-				glVertexAttribIPointer(
-					m_NextAttributeIndex,
+				glVertexAttribIFormat(
+					attrib.Location,
 					attrib.ComponentCount,
 					type,
-					static_cast<GLsizei>(layout.GetStride()),
-					reinterpret_cast<const void*>(attrib.Offset)
+					static_cast<GLuint>(attrib.Offset)
 				);
 			}
 
-			glVertexAttribBinding(m_NextAttributeIndex, m_NextBindingIndex);
-			glEnableVertexAttribArray(m_NextAttributeIndex);
-
-			++m_NextAttributeIndex;
+			glEnableVertexAttribArray(attrib.Location);
 		}
-
-		++m_NextBindingIndex;
 	}
 
 	void OpenGLVertexInput::SetIndexBuffer(IndexBuffer& buffer)
