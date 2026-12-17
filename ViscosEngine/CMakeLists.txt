@@ -143,7 +143,8 @@ target_sources(ViscosEngine
         Viscos/Platform/Direct3D/D3D11Shader.cpp
         Viscos/Platform/Direct3D/D3D11ShaderProgram.h 
         Viscos/Platform/Direct3D/D3D11ShaderProgram.cpp
-        )
+        Viscos/Platform/Direct3D/D3D11VertexInput.h
+        Viscos/Platform/Direct3D/D3D11VertexInput.cpp)
 
     # D3D11 Shader sources
     viscos_compile_hlsl(ViscosEngine ${CMAKE_CURRENT_SOURCE_DIR}/Viscos/Platform/Direct3D/HLSL/Solid2DPS.hlsl ps_5_0)

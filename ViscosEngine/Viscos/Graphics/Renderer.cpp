@@ -57,5 +57,10 @@ namespace Viscos {
 	{
 		return ShaderProgram::Create(*s_Graphics);
 	}
+
+	std::unique_ptr<VertexInput> Renderer::CreateVertexInput()
+	{
+		return VertexInput::Create(*s_Graphics);
+	}
 	
 }

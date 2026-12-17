@@ -15,6 +15,8 @@ namespace Viscos {
 		void AddVertexBuffer(VertexBuffer& buffer, VertexBufferLayout& layout) override;
 		void SetIndexBuffer(IndexBuffer& buffer) override;
 
+		void Build(const Shader& vertexShader) override;
+
 		void Bind() override;
 
 	private:

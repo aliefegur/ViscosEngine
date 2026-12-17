@@ -72,6 +72,10 @@ namespace Viscos {
 		VertexInput::SetIndexBuffer(buffer);
 	}
 
+	void OpenGLVertexInput::Build(const Shader& vertexShader)
+	{
+	}
+
 	void OpenGLVertexInput::Bind()
 	{
 		glBindVertexArray(m_VAO);

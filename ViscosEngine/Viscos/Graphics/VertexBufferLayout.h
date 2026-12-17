@@ -21,6 +21,9 @@ namespace Viscos {
 		uint32_t ComponentCount;
 		size_t Offset;
 		bool Normalized = false;
+		uint32_t SemanticIndex = 0;
+		uint32_t Location = 0;
+		std::string SemanticName;
 	};
 
 	class VertexBufferLayout
