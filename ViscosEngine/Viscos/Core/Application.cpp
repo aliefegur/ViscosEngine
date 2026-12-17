@@ -86,9 +86,16 @@ namespace Viscos {
 		// TODO: Use framebuffer size for viewport resize, not client dimensions!
 		// Window resize event
 		dispatcher.Dispatch<WindowResizeEvent>(
-			[](WindowResizeEvent& event)
+			[this](WindowResizeEvent& event)
 			{
-				Renderer::SetViewport(0, 0, event.GetWidth(), event.GetHeight());
+				const auto width = event.GetWidth();
+				const auto height = event.GetHeight();
+				
+				if (width == 0 || height == 0) return false;
+
+				m_Window->GetGraphics().Resize(width, height);	// Resize backbuffers
+				Renderer::SetViewport(0, 0, width, height);		// Set viewport
+
 				return false;
 			}
 		);

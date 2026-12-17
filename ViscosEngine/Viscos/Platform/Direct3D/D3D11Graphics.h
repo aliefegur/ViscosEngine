@@ -18,6 +18,8 @@ namespace Viscos {
 
 		void Present() override;
 
+		void Resize(uint32_t width, uint32_t height) override;
+
 		ID3D11Device* GetDevice() const noexcept { return m_Device.Get(); }
 		ID3D11DeviceContext* GetContext() const noexcept { return m_Context.Get(); }
 		ID3D11RenderTargetView* GetRTV() const noexcept { return m_RTV.Get(); }

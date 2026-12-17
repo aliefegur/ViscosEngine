@@ -25,6 +25,23 @@ namespace Viscos {
 		VISCOS_D3D11_CHECK(m_SwapChain->Present(1u, 0u));
 	}
 
+	void D3D11Graphics::Resize(uint32_t width, uint32_t height)
+	{
+		if (width == 0 || height == 0) return;
+
+		// Unbind render targets
+		m_Context->OMSetRenderTargets(0, nullptr, nullptr);
+
+		// release the existing render target view
+		m_RTV.Reset();
+
+		// Resize swap chain buffers
+		VISCOS_D3D11_CHECK(m_SwapChain->ResizeBuffers(0, width, height, DXGI_FORMAT_UNKNOWN, 0));
+
+		// Recreate the render target view
+		CreateRenderTargetView();
+	}
+
 	void D3D11Graphics::CreateDevice()
 	{
 		Microsoft::WRL::ComPtr<ID3D11Device> baseDevice;

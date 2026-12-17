@@ -23,6 +23,8 @@ namespace Viscos {
 		viewport.TopLeftY = static_cast<FLOAT>(y);
 		viewport.Width = static_cast<FLOAT>(width);
 		viewport.Height = static_cast<FLOAT>(height);
+		viewport.MinDepth = 0.0f;
+		viewport.MaxDepth = 1.0f;
 
 		m_Graphics.GetContext()->RSSetViewports(1, &viewport);
 	}

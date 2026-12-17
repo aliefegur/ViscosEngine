@@ -143,4 +143,8 @@ namespace Viscos {
 #endif
 	}
 
+	void OpenGLGraphics::Resize(uint32_t width, uint32_t height)
+	{
+	}
+
 }
