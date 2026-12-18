@@ -23,6 +23,7 @@ namespace Viscos {
 		// TODO: VSync check m_SwapChain->Present(vsync ? 1u : 0u, 0u);
 		// Currently VSync locked ON
 		VISCOS_D3D11_CHECK(m_SwapChain->Present(1u, 0u));
+		m_Context->OMSetRenderTargets(1u, m_RTV.GetAddressOf(), nullptr); // TODO: Depth-stencil view
 	}
 
 	void D3D11Graphics::Resize(uint32_t width, uint32_t height)

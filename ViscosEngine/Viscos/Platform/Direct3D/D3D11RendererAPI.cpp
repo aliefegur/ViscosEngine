@@ -35,9 +35,7 @@ namespace Viscos {
 		const auto count = indexBuffer.GetCount();
 
 		auto context = m_Graphics.GetContext();
-		auto rtv = m_Graphics.GetRTV();
 		
-		context->OMSetRenderTargets(1, &rtv, nullptr); // TODO: Depth-stencil view
 		context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST); // TODO: Implement a primitive topology abstraction
 		context->DrawIndexed(static_cast<UINT>(count), 0u, 0);
 	}
