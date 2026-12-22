@@ -4,13 +4,15 @@
 #include <Viscos/Graphics/VertexBuffer.h>
 #include <Viscos/Graphics/IndexBuffer.h>
 #include <Viscos/Graphics/ShaderProgram.h>
+#include <Viscos/Math/Vector.h>
 
 using namespace Viscos;
+using namespace Viscos::Math;
 
-static float vertices[] = {
-	-0.5f, -0.5f, 0.0f,
-	 0.5f, -0.5f, 0.0f,
-	 0.0f,  0.5f, 0.0f,
+static Vector3 vertices[] = {
+	{ -0.5f, -0.5f, 0.0f },
+	{  0.5f, -0.5f, 0.0f },
+	{  0.0f,  0.5f, 0.0f },
 };
 static uint16_t indices[] = { 0, 2, 1 };
 

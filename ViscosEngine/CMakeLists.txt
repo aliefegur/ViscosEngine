@@ -162,7 +162,7 @@ target_include_directories(ViscosEngine
 
 target_precompile_headers(ViscosEngine PRIVATE viscos_pch.h)
 
-target_link_libraries(ViscosEngine PUBLIC spdlog::spdlog)
+target_link_libraries(ViscosEngine PUBLIC spdlog::spdlog ViscosMath)
 target_link_libraries(ViscosEngine PRIVATE glad opengl32)
 
 # Post-build commands
