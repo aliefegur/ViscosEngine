@@ -2,6 +2,8 @@ project(ViscosMath)
 
 add_library(ViscosMath INTERFACE)
 
+target_compile_features(ViscosMath INTERFACE cxx_std_20)
+
 target_sources(ViscosMath PUBLIC
     FILE_SET HEADERS
     BASE_DIRS
@@ -11,3 +13,7 @@ target_sources(ViscosMath PUBLIC
 )
 
 target_include_directories(ViscosMath INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+if (BUILD_TESTING)
+    add_subdirectory(tests)
+endif ()

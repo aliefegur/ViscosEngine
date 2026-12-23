@@ -12,6 +12,7 @@ if (POLICY CMP0141)
 endif()
 
 project ("ViscosEngine")
+include(CTest)
 
 if(WIN32)
     include(cmake/CompileHLSL.cmake)
