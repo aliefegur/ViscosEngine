@@ -10,6 +10,7 @@ target_sources(ViscosMath PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/src
     FILES
         src/Viscos/Math/Vector.h
+        src/Viscos/Math/Matrix.h
 )
 
 target_include_directories(ViscosMath INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src)
