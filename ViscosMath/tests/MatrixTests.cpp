@@ -5,6 +5,53 @@
 using namespace Viscos::Math;
 
 template<std::size_t N>
+constexpr bool CheckInitialization(const Matrix<N>& matrix)
+{
+	for (std::size_t row = 0; row < N; ++row)
+	{
+		for (std::size_t col = 0; col < N; ++col)
+		{
+			const float expected = static_cast<float>(row * N + col + 1);
+
+			// Check logical matrix layout
+			if (matrix(row, col) != expected)
+				return false;
+
+			// Check physical column-major storage
+			if (matrix.Data()[col * N + row] != expected)
+				return false;
+		}
+	}
+
+	return true;
+}
+
+constexpr bool TestInitialization()
+{
+	const Matrix2 m2 = {
+		1, 2,
+		3, 4
+	};
+
+	const Matrix3 m3 = {
+		1, 2, 3,
+		4, 5, 6,
+		7, 8, 9
+	};
+
+	const Matrix4 m4 = {
+		 1,  2,  3,  4,
+		 5,  6,  7,  8,
+		 9, 10, 11, 12,
+		13, 14, 15, 16
+	};
+
+	return CheckInitialization(m2)
+		&& CheckInitialization(m3)
+		&& CheckInitialization(m4);
+}
+
+template<std::size_t N>
 constexpr bool TestBasics()
 {
 	using M = Matrix<N>;
@@ -77,6 +124,12 @@ constexpr bool TestComposition()
 		&& q.x == 16 && d.x == 6 && d.w == 0;
 }
 
+static_assert(TestInitialization());
+
+static_assert(std::is_constructible_v<Matrix2, float, float, float, float>);		// Valid argument count
+static_assert(!std::is_constructible_v<Matrix2, float, float, float>);				// Invalid argument count
+static_assert(!std::is_constructible_v<Matrix2, float, float, float, const char*>);	// Invalid argument type
+
 static_assert(TestBasics<2>());
 static_assert(TestBasics<3>());
 static_assert(TestBasics<4>());
@@ -93,6 +146,7 @@ int main()
 				++failures;
 		};
 
+	check(TestInitialization(), "Matrix initialization and memory layout");
 	check(TestBasics<2>(), "Matrix2 arithmetic, layout and transpose");
 	check(TestBasics<3>(), "Matrix3 arithmetic, layout and transpose");
 	check(TestBasics<4>(), "Matrix4 arithmetic, layout and transpose");

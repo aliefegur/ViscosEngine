@@ -14,6 +14,15 @@ namespace Viscos::Math {
 	{
 		using Vector = std::conditional_t<N == 2, Vector2, std::conditional_t<N == 3, Vector3, Vector4>>;
 
+		template<typename... Args> requires (sizeof...(Args) == N * N && (std::is_arithmetic_v<Args> && ...))
+			constexpr Matrix(Args... values) noexcept 
+		{
+			std::size_t i = 0;
+			((m_Data[(i % N) * N + i / N] = static_cast<float>(values), ++i), ...);
+		}
+
+		constexpr Matrix() noexcept = default;
+
 		constexpr float& operator()(std::size_t row, std::size_t column) noexcept
 		{
 			return m_Data[column * N + row];
