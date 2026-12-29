@@ -10,6 +10,7 @@ namespace Viscos {
 	public:
 		enum class Usage
 		{
+			Default,
 			Static,
 			Dynamic
 		};

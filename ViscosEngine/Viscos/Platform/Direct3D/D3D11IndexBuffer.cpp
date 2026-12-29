@@ -21,7 +21,7 @@ namespace Viscos {
 	D3D11IndexBuffer::D3D11IndexBuffer(D3D11Graphics& graphics, const void* data, size_t size, Usage u, Type t)
 		:
 		IndexBuffer(u, t),
-		D3D11Buffer(graphics, data, size, D3D11_BIND_INDEX_BUFFER)
+		D3D11Buffer(graphics, data, size, u, D3D11_BIND_INDEX_BUFFER)
 	{
 		const size_t indexSize = GetIndexSize();
 
@@ -44,7 +44,7 @@ namespace Viscos {
 		VISCOS_ASSERT(offset % indexSize == 0, "Invalid buffer offset alignment!");
 		VISCOS_ASSERT(size % indexSize == 0, "Invalid buffer size alignment!");
 
-		UpdateData(data, size, offset, m_Size);
+		UpdateData(data, size, offset, m_Size, m_Usage);
 	}
 
 }
