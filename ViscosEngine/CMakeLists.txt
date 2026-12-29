@@ -47,6 +47,7 @@ target_sources(ViscosEngine
         Viscos/Events/Event.cpp
 
         Viscos/Graphics/Buffer.cpp
+        Viscos/Graphics/ConstantBuffer.cpp
         Viscos/Graphics/Graphics.cpp
         Viscos/Graphics/Renderer.cpp
         Viscos/Graphics/RendererAPI.cpp
@@ -105,6 +106,7 @@ target_sources(ViscosEngine
             Viscos/Events/MouseEvents.h
 
             Viscos/Graphics/Buffer.h
+            Viscos/Graphics/ConstantBuffer.h
             Viscos/Graphics/Graphics.h
             Viscos/Graphics/GraphicsAPI.h
             Viscos/Graphics/IndexBuffer.h
@@ -145,6 +147,8 @@ target_sources(ViscosEngine
         Viscos/Platform/Direct3D/D3D11ShaderProgram.cpp
         Viscos/Platform/Direct3D/D3D11VertexInput.h
         Viscos/Platform/Direct3D/D3D11VertexInput.cpp 
+        Viscos/Platform/Direct3D/D3D11ConstantBuffer.h 
+        Viscos/Platform/Direct3D/D3D11ConstantBuffer.cpp 
         Viscos/Platform/Direct3D/D3D11Utils.h)
 
     # D3D11 Shader sources

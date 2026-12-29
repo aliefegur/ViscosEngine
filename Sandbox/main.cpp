@@ -5,13 +5,14 @@
 #include <Viscos/Graphics/IndexBuffer.h>
 #include <Viscos/Graphics/ShaderProgram.h>
 #include <Viscos/Math/Vector.h>
+#include <Viscos/Math/Transformations.h>
 
 using namespace Viscos;
 using namespace Viscos::Math;
 
 static Vector3 vertices[] = {
-	{ -0.5f, -0.5f, 0.0f },
-	{  0.5f, -0.5f, 0.0f },
+	{ -0.433f, -0.25f, 0.0f },
+	{  0.433f, -0.25f, 0.0f },
 	{  0.0f,  0.5f, 0.0f },
 };
 static uint16_t indices[] = { 0, 2, 1 };
@@ -59,6 +60,9 @@ public:
 		m_VertexInput->AddVertexBuffer(*m_VertexBuffer, vertexLayout);
 		m_VertexInput->SetIndexBuffer(*m_IndexBuffer);
 		m_VertexInput->Build(*m_VertexShader);
+
+		// Create constant buffer for the model matrix
+		m_TransformBuffer = Renderer::CreateConstantBuffer(&m_ModelMatrix, sizeof(m_ModelMatrix), Buffer::Usage::Dynamic);
 	}
 
 	void OnDetach() override
@@ -70,12 +74,19 @@ public:
 	{
 	}
 
+	void OnUpdate() override
+	{
+		m_ModelMatrix *= Math::RotateZ(Time::DeltaTime() * 1.32f);
+	}
+
 	void OnRender() override
 	{
-		Renderer::Clear(0.20241023f);
+		Renderer::Clear();
 
 		m_ShaderProgram->Bind();
 		m_VertexInput->Bind();
+		m_TransformBuffer->SetData(&m_ModelMatrix, sizeof(m_ModelMatrix), 0u);
+		m_TransformBuffer->Bind(Shader::Stage::Vertex, 0u);
 
 		Renderer::DrawIndexed(*m_VertexInput);
 	}
@@ -86,6 +97,9 @@ private:
 	std::unique_ptr<VertexInput> m_VertexInput;
 	std::unique_ptr<VertexBuffer> m_VertexBuffer;
 	std::unique_ptr<IndexBuffer> m_IndexBuffer;
+	std::unique_ptr<ConstantBuffer> m_TransformBuffer;
+
+	Math::Matrix4 m_ModelMatrix = Math::Matrix4::Identity();
 };
 
 class Sandbox : public Viscos::Application

@@ -48,6 +48,12 @@ namespace Viscos {
 		return IndexBuffer::Create(*s_Graphics, data, size, usage, type);
 	}
 
+	std::unique_ptr<ConstantBuffer> Renderer::CreateConstantBuffer(const void* data, size_t size, Buffer::Usage usage)
+	{
+		ASSERT_GFX();
+		return ConstantBuffer::Create(*s_Graphics, size, usage, data);
+	}
+
 	std::shared_ptr<Shader> Renderer::CreateShaderFromFile(Shader::Stage stage, const std::filesystem::path& path)
 	{
 		return Shader::CreateFromFile(*s_Graphics, stage, path);

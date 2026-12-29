@@ -5,6 +5,7 @@
 #include "Graphics.h"
 #include "Shader.h"
 #include "ShaderProgram.h"
+#include "ConstantBuffer.h"
 
 #include <memory>
 #include <filesystem>
@@ -25,6 +26,7 @@ namespace Viscos {
 
 		static std::unique_ptr<VertexBuffer> CreateVertexBuffer(const void* data, size_t size, Buffer::Usage usage);
 		static std::unique_ptr<IndexBuffer> CreateIndexBuffer(const void* data, size_t size, Buffer::Usage usage, IndexBuffer::Type type);
+		static std::unique_ptr<ConstantBuffer> CreateConstantBuffer(const void* data, size_t size, Buffer::Usage usage);
 		static std::shared_ptr<Shader> CreateShaderFromFile(Shader::Stage stage, const std::filesystem::path& path);
 		static std::unique_ptr<ShaderProgram> CreateShaderProgram();
 		static std::unique_ptr<VertexInput> CreateVertexInput();
