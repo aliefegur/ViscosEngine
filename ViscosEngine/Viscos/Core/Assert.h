@@ -5,9 +5,9 @@
 
 namespace Viscos::Detail {
 
-	[[noreturn]] inline void AssertionFailed(const char* experssion, const char* message, const char* file, int line) 
+	[[noreturn]] inline void AssertionFailed(const char* expression, const char* message, const char* file, int line)
 	{
-		std::fprintf(stderr, "[Viscos Assertion Failed]\nExpression: %s\nMessage: %s\nFile: %s\nLine: %d\n", experssion, message, file, line);
+		std::fprintf(stderr, "[Viscos Assertion Failed]\nExpression: %s\nMessage: %s\nFile: %s\nLine: %d\n", expression, message, file, line);
 		std::fflush(stderr);
 		std::abort();
 	}
