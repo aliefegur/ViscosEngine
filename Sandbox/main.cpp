@@ -17,9 +17,9 @@ struct Vertex
 };
 static Vertex vertices[] = {
 	{ { -0.5f, -0.5f, 0.0f }, { 0.0f, 0.0f } },
-	{ {  0.5f, -0.5f, 0.0f }, { 4.0f, 0.0f } },
-	{ {  0.5f,  0.5f, 0.0f }, { 4.0f, 4.0f } },
-	{ { -0.5f,  0.5f, 0.0f }, { 0.0f, 4.0f } },
+	{ {  0.5f, -0.5f, 0.0f }, { 1.0f, 0.0f } },
+	{ {  0.5f,  0.5f, 0.0f }, { 1.0f, 1.0f } },
+	{ { -0.5f,  0.5f, 0.0f }, { 0.0f, 1.0f } },
 };
 static uint16_t indices[] = { 0, 2, 1, 0, 3, 2 };
 
@@ -74,14 +74,12 @@ public:
 		m_ModelTransformBuffer = Renderer::CreateConstantBuffer(&m_ModelMatrix, sizeof(m_ModelMatrix), Buffer::Usage::Dynamic);
 		m_CameraTransformBuffer = Renderer::CreateConstantBuffer(&m_ProjectionMatrix, sizeof(m_ProjectionMatrix), Buffer::Usage::Dynamic);
 
-		// Create texture
-		m_Texture = Renderer::CreateTexture2D(2, 2, Texture::Format::RGBA8_UNorm, Texture::Usage::Default, pixels, sizeof(pixels));
+		// Load texture
+		auto containerImage = ImageLoader::Load("res/Textures/container.jpg");
+		m_Texture = Renderer::CreateTexture2D(containerImage.Width, containerImage.Height, Texture::Format::RGBA8_UNorm, Texture::Usage::Default, containerImage.Pixels.data(), containerImage.Pixels.size());
 		
 		// Create sampler
 		Sampler::Description sd;
-		sd.MinFilter = Sampler::Filter::Point;
-		sd.MagFilter = Sampler::Filter::Point;
-		sd.MipFilter = Sampler::Filter::Point;
 		m_Sampler = Renderer::CreateSampler(sd);
 	}
 
@@ -103,13 +101,13 @@ public:
 
 	void OnUpdate() override
 	{
-		//m_ModelMatrix *= Math::RotateZ(Time::DeltaTime() * 1.32f);
+		m_ModelMatrix *= Math::RotateZ(Time::DeltaTime() * 0.32f);
 		m_ModelTransformBuffer->SetData(&m_ModelMatrix, sizeof(m_ModelMatrix), 0u);
 	}
 
 	void OnRender() override
 	{
-		Renderer::Clear();
+		Renderer::Clear(0.7f, 0.4f, 1.0f);
 
 		m_ShaderProgram->Bind();
 		m_VertexInput->Bind();

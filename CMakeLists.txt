@@ -21,6 +21,7 @@ endif()
 # External libraries
 add_subdirectory("ThirdParty/glad")
 add_subdirectory("ThirdParty/spdlog")
+add_subdirectory("ThirdParty/stb")
 
 # Include sub-projects.
 add_subdirectory ("ViscosMath")

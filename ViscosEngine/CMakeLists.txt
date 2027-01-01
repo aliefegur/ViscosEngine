@@ -68,6 +68,8 @@ target_sources(ViscosEngine
         Viscos/Platform/OpenGL/OpenGLVertexBuffer.cpp
         Viscos/Platform/OpenGL/OpenGLVertexInput.cpp
 
+        Viscos/Resources/ImageLoader.cpp
+
     PRIVATE FILE_SET internal_headers
     TYPE HEADERS
         FILES
@@ -121,7 +123,10 @@ target_sources(ViscosEngine
             Viscos/Graphics/VertexBufferLayout.h
             Viscos/Graphics/VertexInput.h
             Viscos/Graphics/Texture.h 
-            Viscos/Graphics/Sampler.h)
+            Viscos/Graphics/Sampler.h
+
+            Viscos/Resources/ImageData.h 
+            Viscos/Resources/ImageLoader.h)
 
  if (WIN32)
     # Win32 Sources
@@ -175,7 +180,7 @@ target_include_directories(ViscosEngine
 target_precompile_headers(ViscosEngine PRIVATE viscos_pch.h)
 
 target_link_libraries(ViscosEngine PUBLIC spdlog::spdlog ViscosMath)
-target_link_libraries(ViscosEngine PRIVATE glad opengl32)
+target_link_libraries(ViscosEngine PRIVATE glad opengl32 stb)
 
 # Post-build commands
 add_custom_command(	TARGET ${PROJECT_NAME} POST_BUILD

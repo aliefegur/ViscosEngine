@@ -16,3 +16,5 @@
 #include "Events/WindowEvents.h"
 
 #include "Graphics/Renderer.h"
+
+#include "Resources/ImageLoader.h"
