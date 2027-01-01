@@ -11,11 +11,12 @@ using namespace Viscos;
 using namespace Viscos::Math;
 
 static Vector3 vertices[] = {
-	{ -0.433f, -0.25f, 0.0f },
-	{  0.433f, -0.25f, 0.0f },
-	{  0.0f,  0.5f, 0.0f },
+	{ -0.5f, -0.5f, 0.0f },
+	{  0.5f, -0.5f, 0.0f },
+	{  0.5f,  0.5f, 0.0f },
+	{ -0.5f,  0.5f, 0.0f },
 };
-static uint16_t indices[] = { 0, 2, 1 };
+static uint16_t indices[] = { 0, 2, 1, 0, 3, 2 };
 
 class TestLayer : public Viscos::Layer
 {
@@ -61,8 +62,9 @@ public:
 		m_VertexInput->SetIndexBuffer(*m_IndexBuffer);
 		m_VertexInput->Build(*m_VertexShader);
 
-		// Create constant buffer for the model matrix
-		m_TransformBuffer = Renderer::CreateConstantBuffer(&m_ModelMatrix, sizeof(m_ModelMatrix), Buffer::Usage::Dynamic);
+		// Create constant buffers
+		m_ModelTransformBuffer = Renderer::CreateConstantBuffer(&m_ModelMatrix, sizeof(m_ModelMatrix), Buffer::Usage::Dynamic);
+		m_CameraTransformBuffer = Renderer::CreateConstantBuffer(&m_ProjectionMatrix, sizeof(m_ProjectionMatrix), Buffer::Usage::Dynamic);
 	}
 
 	void OnDetach() override
@@ -72,11 +74,19 @@ public:
 
 	void OnEvent(Event& e) override
 	{
+		if (e.GetEventType() == EventType::WindowResize)
+		{
+			const auto& _e = static_cast<WindowResizeEvent&>(e);
+			const float aspectRatio = static_cast<float>(_e.GetWidth()) / static_cast<float>(_e.GetHeight());
+			m_ProjectionMatrix = Math::Orthographic(-aspectRatio, aspectRatio, -1.0f, 1.0f, 0.0f, 1.0f);
+			m_CameraTransformBuffer->SetData(&m_ProjectionMatrix, sizeof(m_ProjectionMatrix), 0u);
+		}
 	}
 
 	void OnUpdate() override
 	{
 		m_ModelMatrix *= Math::RotateZ(Time::DeltaTime() * 1.32f);
+		m_ModelTransformBuffer->SetData(&m_ModelMatrix, sizeof(m_ModelMatrix), 0u);
 	}
 
 	void OnRender() override
@@ -85,8 +95,8 @@ public:
 
 		m_ShaderProgram->Bind();
 		m_VertexInput->Bind();
-		m_TransformBuffer->SetData(&m_ModelMatrix, sizeof(m_ModelMatrix), 0u);
-		m_TransformBuffer->Bind(Shader::Stage::Vertex, 0u);
+		m_ModelTransformBuffer->Bind(Shader::Stage::Vertex, 0u);
+		m_CameraTransformBuffer->Bind(Shader::Stage::Vertex, 1u);
 
 		Renderer::DrawIndexed(*m_VertexInput);
 	}
@@ -97,9 +107,11 @@ private:
 	std::unique_ptr<VertexInput> m_VertexInput;
 	std::unique_ptr<VertexBuffer> m_VertexBuffer;
 	std::unique_ptr<IndexBuffer> m_IndexBuffer;
-	std::unique_ptr<ConstantBuffer> m_TransformBuffer;
+	std::unique_ptr<ConstantBuffer> m_ModelTransformBuffer;
+	std::unique_ptr<ConstantBuffer> m_CameraTransformBuffer;
 
 	Math::Matrix4 m_ModelMatrix = Math::Matrix4::Identity();
+	Math::Matrix4 m_ProjectionMatrix = Math::Orthographic(-(1280.0f / 720.0f), (1280.0f / 720.0f), -1.0f, 1.0f, 0.0f, 1.0f);
 };
 
 class Sandbox : public Viscos::Application

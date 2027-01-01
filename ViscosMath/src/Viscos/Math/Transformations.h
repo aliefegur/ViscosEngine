@@ -81,4 +81,15 @@ namespace Viscos::Math
 			0.0f,						0.0f,						0.0f,						1.0f
 		};
 	}
+
+	constexpr Matrix4 Orthographic(float left, float right, float bottom, float top, float nearPlane, float farPlane) noexcept
+	{
+		return
+		{
+			2.0f / (right - left),	0.0f,					0.0f,							-(right + left) / (right - left),
+			0.0f,					2.0f / (top - bottom),	0.0f,							-(top + bottom) / (top - bottom),
+			0.0f,					0.0f,					1.0f / (farPlane - nearPlane),	-nearPlane / (farPlane - nearPlane),
+			0.0f,					0.0f,					0.0f,							1.0f
+		};
+	}
 }
