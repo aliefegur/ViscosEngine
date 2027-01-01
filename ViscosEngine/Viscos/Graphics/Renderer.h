@@ -6,6 +6,7 @@
 #include "Shader.h"
 #include "ShaderProgram.h"
 #include "ConstantBuffer.h"
+#include "Texture.h"
 
 #include <memory>
 #include <filesystem>
@@ -30,6 +31,7 @@ namespace Viscos {
 		static std::shared_ptr<Shader> CreateShaderFromFile(Shader::Stage stage, const std::filesystem::path& path);
 		static std::unique_ptr<ShaderProgram> CreateShaderProgram();
 		static std::unique_ptr<VertexInput> CreateVertexInput();
+		static std::unique_ptr<Texture2D> CreateTexture2D(uint32_t width, uint32_t height, Texture::Format format, Texture::Usage usage, const void* data, size_t size);
 	};
 
 }

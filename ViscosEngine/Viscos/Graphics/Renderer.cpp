@@ -68,5 +68,10 @@ namespace Viscos {
 	{
 		return VertexInput::Create(*s_Graphics);
 	}
+
+	std::unique_ptr<Texture2D> Renderer::CreateTexture2D(uint32_t width, uint32_t height, Texture::Format format, Texture::Usage usage, const void* data, size_t size)
+	{
+		return Texture2D::Create(*s_Graphics, width, height, format, usage, data, size);
+	}
 	
 }
