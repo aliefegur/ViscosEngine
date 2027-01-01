@@ -1,4 +1,13 @@
-float4 main() : SV_Target
+Texture2D<float4> Texture : register(t0);
+SamplerState Sampler : register(s0);
+
+struct PSInput
 {
-    return float4(1.0f, 1.0f, 0.0f, 1.0f);
+    float4 Position : SV_Position;
+    float2 TexCoords : TEXCOORD0;
+};
+
+float4 main(PSInput input) : SV_Target
+{
+    return Texture.Sample(Sampler, input.TexCoords);
 }

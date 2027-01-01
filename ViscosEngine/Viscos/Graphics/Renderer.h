@@ -7,6 +7,7 @@
 #include "ShaderProgram.h"
 #include "ConstantBuffer.h"
 #include "Texture.h"
+#include "Sampler.h"
 
 #include <memory>
 #include <filesystem>
@@ -32,6 +33,7 @@ namespace Viscos {
 		static std::unique_ptr<ShaderProgram> CreateShaderProgram();
 		static std::unique_ptr<VertexInput> CreateVertexInput();
 		static std::unique_ptr<Texture2D> CreateTexture2D(uint32_t width, uint32_t height, Texture::Format format, Texture::Usage usage, const void* data, size_t size);
+		static std::unique_ptr<Sampler> CreateSampler(const Sampler::Description& description);
 	};
 
 }

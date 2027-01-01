@@ -73,5 +73,10 @@ namespace Viscos {
 	{
 		return Texture2D::Create(*s_Graphics, width, height, format, usage, data, size);
 	}
+
+	std::unique_ptr<Sampler> Renderer::CreateSampler(const Sampler::Description& description)
+	{
+		return Sampler::Create(*s_Graphics, description);
+	}
 	
 }

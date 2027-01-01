@@ -1,7 +1,10 @@
 #pragma once
 
+#include "Viscos/Core/Assert.h"
+
 #include "Viscos/Graphics/Buffer.h"
 #include "Viscos/Graphics/Texture.h"
+#include "Viscos/Graphics/Sampler.h"
 
 namespace Viscos::Utils {
 
@@ -52,6 +55,42 @@ namespace Viscos::Utils {
 	{
 		// TODO: Implement CPU access abstraction
 		return usage == Texture::Usage::Dynamic ? D3D11_CPU_ACCESS_WRITE : 0u;
+	}
+
+	constexpr D3D11_FILTER TranslateFilter(Sampler::Filter minFilter, Sampler::Filter magFilter, Sampler::Filter mipFilter)
+	{
+		using Filter = Sampler::Filter;
+
+		constexpr auto translate = [](Filter filter)
+			{
+				return filter == Filter::Linear ? D3D11_FILTER_TYPE_LINEAR : D3D11_FILTER_TYPE_POINT;
+			};
+
+		return D3D11_ENCODE_BASIC_FILTER(
+			translate(minFilter), 
+			translate(magFilter), 
+			translate(mipFilter), 
+			D3D11_FILTER_REDUCTION_TYPE_STANDARD
+		);
+	}
+	constexpr D3D11_TEXTURE_ADDRESS_MODE TranslateTextureAddressMode(Sampler::AddressMode addressMode)
+	{
+		using AddressMode = Sampler::AddressMode;
+
+		switch (addressMode)
+		{
+		case AddressMode::Repeat:
+			return D3D11_TEXTURE_ADDRESS_WRAP;
+		case AddressMode::MirroredRepeat:
+			return D3D11_TEXTURE_ADDRESS_MIRROR;
+		case AddressMode::ClampToEdge:
+			return D3D11_TEXTURE_ADDRESS_CLAMP;
+		case AddressMode::ClampToBorder:
+			return D3D11_TEXTURE_ADDRESS_BORDER;
+		}
+
+		VISCOS_ASSERT(false, "Invalid texture address mode!");
+		return D3D11_TEXTURE_ADDRESS_WRAP;
 	}
 
 }

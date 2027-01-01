@@ -10,13 +10,20 @@
 using namespace Viscos;
 using namespace Viscos::Math;
 
-static Vector3 vertices[] = {
-	{ -0.5f, -0.5f, 0.0f },
-	{  0.5f, -0.5f, 0.0f },
-	{  0.5f,  0.5f, 0.0f },
-	{ -0.5f,  0.5f, 0.0f },
+struct Vertex
+{
+	Vector3 Position;
+	Vector2 TexCoords;
+};
+static Vertex vertices[] = {
+	{ { -0.5f, -0.5f, 0.0f }, { 0.0f, 0.0f } },
+	{ {  0.5f, -0.5f, 0.0f }, { 4.0f, 0.0f } },
+	{ {  0.5f,  0.5f, 0.0f }, { 4.0f, 4.0f } },
+	{ { -0.5f,  0.5f, 0.0f }, { 0.0f, 4.0f } },
 };
 static uint16_t indices[] = { 0, 2, 1, 0, 3, 2 };
+
+static uint32_t pixels[] = { 0xff0000ff, 0xff00ff00, 0xffff0000, 0xff00ffff };
 
 class TestLayer : public Viscos::Layer
 {
@@ -50,9 +57,10 @@ public:
 		
 		// Vertex buffer layout
 		VertexBufferLayout vertexLayout(
-			3 * sizeof(float), 
+			sizeof(Vertex),
 			std::initializer_list<VertexAttribute>{
-				{ VertexAttribute::Type::Float32, 3, 0, false, 0, 0, "Position" }
+				{ VertexAttribute::Type::Float32, 3, 0, false, 0, 0, "Position" },
+				{ VertexAttribute::Type::Float32, 2, sizeof(Vector3), false, 0, 0, "TEXCOORD"}
 			}
 		);
 
@@ -65,6 +73,16 @@ public:
 		// Create constant buffers
 		m_ModelTransformBuffer = Renderer::CreateConstantBuffer(&m_ModelMatrix, sizeof(m_ModelMatrix), Buffer::Usage::Dynamic);
 		m_CameraTransformBuffer = Renderer::CreateConstantBuffer(&m_ProjectionMatrix, sizeof(m_ProjectionMatrix), Buffer::Usage::Dynamic);
+
+		// Create texture
+		m_Texture = Renderer::CreateTexture2D(2, 2, Texture::Format::RGBA8_UNorm, Texture::Usage::Default, pixels, sizeof(pixels));
+		
+		// Create sampler
+		Sampler::Description sd;
+		sd.MinFilter = Sampler::Filter::Point;
+		sd.MagFilter = Sampler::Filter::Point;
+		sd.MipFilter = Sampler::Filter::Point;
+		m_Sampler = Renderer::CreateSampler(sd);
 	}
 
 	void OnDetach() override
@@ -85,7 +103,7 @@ public:
 
 	void OnUpdate() override
 	{
-		m_ModelMatrix *= Math::RotateZ(Time::DeltaTime() * 1.32f);
+		//m_ModelMatrix *= Math::RotateZ(Time::DeltaTime() * 1.32f);
 		m_ModelTransformBuffer->SetData(&m_ModelMatrix, sizeof(m_ModelMatrix), 0u);
 	}
 
@@ -98,6 +116,9 @@ public:
 		m_ModelTransformBuffer->Bind(Shader::Stage::Vertex, 0u);
 		m_CameraTransformBuffer->Bind(Shader::Stage::Vertex, 1u);
 
+		m_Texture->Bind(Shader::Stage::Pixel, 0u);
+		m_Sampler->Bind(Shader::Stage::Pixel, 0u);
+
 		Renderer::DrawIndexed(*m_VertexInput);
 	}
 
@@ -109,6 +130,8 @@ private:
 	std::unique_ptr<IndexBuffer> m_IndexBuffer;
 	std::unique_ptr<ConstantBuffer> m_ModelTransformBuffer;
 	std::unique_ptr<ConstantBuffer> m_CameraTransformBuffer;
+	std::unique_ptr<Texture2D> m_Texture;
+	std::unique_ptr<Sampler> m_Sampler;
 
 	Math::Matrix4 m_ModelMatrix = Math::Matrix4::Identity();
 	Math::Matrix4 m_ProjectionMatrix = Math::Orthographic(-(1280.0f / 720.0f), (1280.0f / 720.0f), -1.0f, 1.0f, 0.0f, 1.0f);

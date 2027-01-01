@@ -58,6 +58,7 @@ target_sources(ViscosEngine
         Viscos/Graphics/VertexBufferLayout.cpp
         Viscos/Graphics/VertexInput.cpp
         Viscos/Graphics/Texture.cpp
+        Viscos/Graphics/Sampler.cpp
 
         Viscos/Platform/OpenGL/OpenGLGraphics.cpp
         Viscos/Platform/OpenGL/OpenGLRendererAPI.cpp
@@ -119,7 +120,8 @@ target_sources(ViscosEngine
             Viscos/Graphics/VertexBuffer.h
             Viscos/Graphics/VertexBufferLayout.h
             Viscos/Graphics/VertexInput.h
-            Viscos/Graphics/Texture.h)
+            Viscos/Graphics/Texture.h 
+            Viscos/Graphics/Sampler.h)
 
  if (WIN32)
     # Win32 Sources
@@ -152,7 +154,9 @@ target_sources(ViscosEngine
         Viscos/Platform/Direct3D/D3D11ConstantBuffer.cpp 
         Viscos/Platform/Direct3D/D3D11Utils.h 
         Viscos/Platform/Direct3D/D3D11Texture.h 
-        Viscos/Platform/Direct3D/D3D11Texture.cpp)
+        Viscos/Platform/Direct3D/D3D11Texture.cpp 
+        Viscos/Platform/Direct3D/D3D11Sampler.h
+        Viscos/Platform/Direct3D/D3D11Sampler.cpp)
 
     # D3D11 Shader sources
     viscos_compile_hlsl(ViscosEngine ${CMAKE_CURRENT_SOURCE_DIR}/Viscos/Platform/Direct3D/HLSL/Solid2DPS.hlsl ps_5_0)
